@@ -4,6 +4,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { type AppConfig, validateEnv } from './config/env.validation';
 import { HealthModule } from './modules/health/health.module';
+import { ResumesModule } from './modules/resumes/resumes.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { HealthModule } from './modules/health/health.module';
       ],
     }),
     HealthModule,
+    ResumesModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
